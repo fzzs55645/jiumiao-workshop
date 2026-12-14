@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fzzs55645.github.io/jiumiao-workshop/sitemap.xml
