@@ -1,0 +1,8 @@
+# 鸠喵工坊 · GitHub Pages 镜像
+
+个人导航站「鸠喵工坊」的可搜索镜像，主站托管在豆包应用平台。
+
+- 站点：https://fzzs55645.github.io/jiumiao-workshop/
+- 内容来源：构建时从主站抓取 `index.html`，保证两边一致
+- 更新方式：推送到 `main` 分支或手动运行 `jiumiao-pages` 工作流
+- 下载项已全部指向平台持久直链，仓库不存放大文件
