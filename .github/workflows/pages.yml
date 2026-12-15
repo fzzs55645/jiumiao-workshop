@@ -21,9 +21,27 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch site from doubao.link
         run: |
-          curl -fsSL --retry 3 --retry-delay 3 --max-time 90 \
-            "https://4mqg8r42mjcpy.doubao.link/app/app_17kuv4v5k2c" -o index.html
-          test -s index.html
+          set -u
+          URL="https://4mqg8r42mjcpy.doubao.link/app/app_17kuv4v5k2c"
+          for i in 1 2 3 4 5; do
+            echo "attempt $i"
+            rm -f index.html
+            curl -fsSL --retry 2 --retry-delay 3 --max-time 90 "$URL" -o index.html || true
+            SIZE=$(wc -c < index.html 2>/dev/null || echo 0)
+            echo "size=$SIZE"
+            # 完整性校验：体积下限 + 结尾必须是 </html>，防止 CDN 截断产出半截页面
+            if [ "$SIZE" -ge 150000 ] && tail -c 200 index.html | grep -q '</html>'; then
+              echo "fetched complete: $SIZE bytes"
+              break
+            fi
+            echo "incomplete response, retrying"
+            sleep 8
+          done
+          SIZE=$(wc -c < index.html 2>/dev/null || echo 0)
+          if [ "$SIZE" -lt 150000 ] || ! tail -c 200 index.html | grep -q '</html>'; then
+            echo "::error::main site fetch incomplete after retries (size=$SIZE)"
+            exit 1
+          fi
           wc -c index.html
           : > .nojekyll
       - uses: actions/configure-pages@v5
