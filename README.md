@@ -8,4 +8,4 @@
 - 下载项全部指向平台持久直链，仓库不存放大文件
 - 访问人数：每 3 秒轮询一次（主站 2026-12-14 22:20 调整；22:23 追加防请求堆积闸门）
 - 设置面板开关与强调色已补 `role="switch"` / `aria-checked` / `aria-label`（2026-12-15 08:40）
-- 留言板已改为 GitHub Issues：页面匿名读取本仓库的 Issues，发布时跳 GitHub 新建 Issue 并预填标题/正文（2026-12-16 08:19，含留言框 aria-label）
+- 留言板已改为 Twikoo：前端 Twikoo 2.0.20（npmmirror CDN），云函数部署在 Netlify（jiumiao-twikoo.netlify.app），数据存 MongoDB Atlas（2026-12-16 09:24）
