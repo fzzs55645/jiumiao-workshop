@@ -11,3 +11,5 @@
 - 留言板已改为 Twikoo：前端 Twikoo 2.0.20（npmmirror CDN），云函数部署在 Netlify（jiumiao-twikoo.netlify.app），数据存 MongoDB Atlas（2026-12-16 09:24）
 - 评论框只留昵称、昵称不允许重复：Atlas config 设 DISPLAYED_FIELDS/REQUIRED_FIELDS=nick，云函数用 nick_claim 集合认领昵称（2026-12-16 09:45）
 - 留言板顶部加了固定置顶条（静态 HTML，随页面发布，2026-12-16 09:50）
+- 镜像构建会抹掉豆包注入的 `<base>`，站内锚点不再跳到 /app/... 404（2026-12-16 09:58）
+- 新增「下载请求」计数：首屏统计 +2 秒轮询，点 #dl 里的直链卡片即上报；后台「数据」面板可查看并清零，接口 `/.netlify/functions/dl`（2026-12-16 10:08）
