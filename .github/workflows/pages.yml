@@ -44,6 +44,24 @@ jobs:
           fi
           wc -c index.html
           : > .nojekyll
+      - name: Strip doubao base tag
+        run: |
+          set -eu
+          # 豆包 app 会注入 <base href="/app/app_17kuv4v5k2c/">，在 github.io 上会让所有
+          # 锚点(#board 等)和相对路径跑到 /app/... 下变成 404，这里统一抹掉
+          perl -0pi -e 's#<base\b[^>]*>##gi' index.html
+          if grep -q '<base' index.html; then
+            echo "::error::base tag still present"
+            exit 1
+          fi
+          wc -c index.html
+      - name: Check anchors still intact
+        run: |
+          set -eu
+          for anchor in '#top' '#board'; do
+            grep -q "href=\"$anchor\"" index.html || { echo "::error::missing $anchor"; exit 1; }
+          done
+          echo anchors ok
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
